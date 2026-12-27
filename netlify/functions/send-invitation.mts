@@ -41,16 +41,16 @@ export default async (request: Request) => {
   if (!email || !body.type) return json({ error: 'Invitation details are incomplete.' }, 400)
 
   let portalUrl = `${siteUrl}/reader-login`
-  let subject = 'You are invited to The Reader Room'
+  let subject = 'You are invited to The Draft Shelf'
   let heading = 'You have a new beta-reading invitation.'
-  let detail = 'A manuscript is waiting for you in The Reader Room.'
+  let detail = 'A manuscript is waiting for you in The Draft Shelf.'
 
   if (body.type === 'author') {
     if (senderProfile.role !== 'admin') return json({ error: 'Administrator access required.' }, 403)
     const { data: invitation } = await adminClient.from('author_invitations').select('id').eq('email', email).is('revoked_at', null).maybeSingle()
     if (!invitation) return json({ error: 'Active author access was not found.' }, 404)
     portalUrl = `${siteUrl}/author-login`
-    subject = 'You are invited to join The Reader Room as an author'
+    subject = 'You are invited to join The Draft Shelf as an author'
     heading = 'You have been invited as an author.'
     detail = 'You can upload manuscripts, invite beta readers, and review private feedback.'
   } else {
@@ -66,11 +66,11 @@ export default async (request: Request) => {
 
   const transporter = nodemailer.createTransport({ host: smtpHost, port: 465, secure: true, auth: { user: smtpUser, pass: smtpPassword } })
   await transporter.sendMail({
-    from: `The Reader Room <${smtpFrom}>`,
+    from: `The Draft Shelf <${smtpFrom}>`,
     to: email,
     subject,
     text: `${heading}\n\n${detail}\n\nOpen your portal: ${portalUrl}\n\nFor your first visit, choose “First sign-in or forgot your password?” to verify your email and create a secure password.`,
-    html: `<div style="font-family:Arial,sans-serif;color:#2a2030;line-height:1.6;max-width:620px;margin:auto"><h1 style="font-family:Georgia,serif;color:#542b66">${escapeHtml(heading)}</h1><p>${escapeHtml(detail)}</p><p><a href="${portalUrl}" style="display:inline-block;background:#704086;color:#fff;text-decoration:none;padding:12px 20px;border-radius:7px;font-weight:bold">Open The Reader Room</a></p><p style="font-size:13px;color:#6f6874">For your first visit, choose <strong>First sign-in or forgot your password?</strong> to verify your email and create a secure password.</p></div>`,
+    html: `<div style="font-family:Arial,sans-serif;color:#49352B;line-height:1.6;max-width:620px;margin:auto"><h1 style="font-family:Georgia,serif;color:#A44A32">${escapeHtml(heading)}</h1><p>${escapeHtml(detail)}</p><p><a href="${portalUrl}" style="display:inline-block;background:#A44A32;color:#fff;text-decoration:none;padding:12px 20px;border-radius:7px;font-weight:bold">Open The Draft Shelf</a></p><p style="font-size:13px;color:#6D5D55">For your first visit, choose <strong>First sign-in or forgot your password?</strong> to verify your email and create a secure password.</p></div>`,
   })
 
   return json({ sent: true })

@@ -1,4 +1,4 @@
--- Public author and reader registration for The Reader Room.
+-- Public author and reader registration for The Draft Shelf.
 -- Safe to run more than once.
 
 create or replace function public.handle_new_user()

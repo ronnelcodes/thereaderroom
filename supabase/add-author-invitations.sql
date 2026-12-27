@@ -1,4 +1,4 @@
--- Run this once after the original Reader Room schema.
+-- Run this once after the original Draft Shelf schema.
 
 create table if not exists public.author_invitations (
   id uuid primary key default gen_random_uuid(),

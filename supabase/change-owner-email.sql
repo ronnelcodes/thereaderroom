@@ -1,5 +1,5 @@
 -- Run this once after add-author-invitations.sql.
--- The Reader Room owner account is thereaderroom@teejayedeloach.com.
+-- The Draft Shelf owner account is thereaderroom@teejayedeloach.com.
 
 create or replace function public.can_use_author_portal(candidate_email text)
 returns boolean language sql stable security definer set search_path = public

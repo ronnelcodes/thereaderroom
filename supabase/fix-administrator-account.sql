@@ -1,5 +1,5 @@
 -- Run once after add-admin-portal.sql and add-password-authentication.sql.
--- Corrects the current Reader Room owner account and future account creation.
+-- Corrects the current Draft Shelf owner account and future account creation.
 
 update public.profiles
 set role = 'reader'::public.user_role

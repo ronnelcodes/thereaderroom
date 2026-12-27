@@ -1,4 +1,4 @@
--- Run this once in Supabase SQL Editor after the earlier Reader Room migrations.
+-- Run this once in Supabase SQL Editor after the earlier Draft Shelf migrations.
 -- Existing accounts will be required to verify their email and create a password.
 
 alter table public.profiles

@@ -1,4 +1,4 @@
--- Run this once in Supabase SQL Editor after the earlier Reader Room migrations.
+-- Run this once in Supabase SQL Editor after the earlier Draft Shelf migrations.
 -- Adds a separate administrator portal and makes removed access effective immediately.
 
 create or replace function public.can_use_admin_portal(candidate_email text)

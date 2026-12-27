@@ -1,4 +1,4 @@
--- The Reader Room: allow DOCX, TXT, and PDF manuscript uploads.
+-- The Draft Shelf: allow DOCX, TXT, and PDF manuscript uploads.
 -- Run this once in Supabase SQL Editor for an existing project.
 
 update storage.buckets

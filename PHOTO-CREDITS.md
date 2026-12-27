@@ -7,4 +7,4 @@ Royalty-free photos from Unsplash, used under the Unsplash License: https://unsp
 - Closing section: https://unsplash.com/photos/trDK29sAHXo
 - Sign-in pages: https://unsplash.com/photos/rHXzQwROsOc
 
-The photos are illustrative. They do not show Reader Room members.
+The photos are illustrative. They do not show Draft Shelf members.

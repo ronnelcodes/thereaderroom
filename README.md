@@ -1,4 +1,4 @@
-# The Reader Room by Vibe & Vision Collective
+# The Draft Shelf by Vibe & Vision Collective
 
 A Vue 3 and Supabase application for protected beta reading.
 

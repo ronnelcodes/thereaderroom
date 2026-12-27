@@ -1,4 +1,4 @@
--- The Reader Room by Vibe & Vision Collective
+-- The Draft Shelf by Vibe & Vision Collective
 -- Run this entire file once in the Supabase SQL Editor.
 
 create extension if not exists pgcrypto;
@@ -154,7 +154,7 @@ create table public.reminder_settings (
   book_id uuid primary key references public.books(id) on delete cascade,
   days_before integer[] not null default array[7,3,0],
   invitation_subject text not null default 'You are invited to beta read',
-  reminder_subject text not null default 'A reminder from The Reader Room',
+  reminder_subject text not null default 'A reminder from The Draft Shelf',
   completion_message text not null default 'Thank you for completing this beta read. Your thoughtful feedback helps shape the next draft.',
   updated_at timestamptz not null default now()
 );
