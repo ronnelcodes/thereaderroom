@@ -58,3 +58,5 @@ main{margin-left:260px;min-height:100vh}.topbar{height:91px;border-bottom:1px so
 .dot.new{background:#A44A32}.dot.consider{background:#D18B63}.dot.revise{background:#49352B}.dot.accepted{background:#E9D5B5;box-shadow:inset 0 0 0 1px #49352B}
 .public-footer small{color:#E9D5B5}.public-steps article>span{color:#A44A32}
 .nav-count{background:#A44A32}.metric-icon.gold{color:#49352B;background:#E9D5B5}.password-rules svg{color:#6D5D55}
+/* Tall enough for the whole logo, which was cut off at the top. */
+.public-nav{height:120px}@media(max-width:600px){.public-nav{height:98px}}
