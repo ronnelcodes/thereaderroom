@@ -10,7 +10,7 @@ export async function onRequestPost({request,env}){
   let body; try{body=await request.json()}catch{return json({error:"Invalid request body."},400)}
   const email=body.email?.trim().toLowerCase();
   if(!email||!body.type) return json({error:"Invitation details are incomplete."},400);
-  const siteUrl=(env.SITE_URL||"https://thereaderroom.pages.dev").replace(/\/$/,"");
+  const siteUrl=(env.SITE_URL||"https://thedraftshelf.pages.dev").replace(/\/$/,"");
   let portalUrl=`${siteUrl}/reader-login`,subject="You are invited to The Draft Shelf",heading="You have a new beta-reading invitation.",detail="A manuscript is waiting for you in The Draft Shelf.";
   if(body.type==="author"){
     if(sender.role!=="admin") return json({error:"Administrator access required."},403);
